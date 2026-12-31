@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: alutd_chatbot
+    ports:
+      - "80:8000" # Maps port 80 on your VPS to port 8000 in the container
+    env_file:
+      - .env
+    volumes:
+      - ./static:/app/static # Persists your generated images and videos on the host server
+    restart: unless-stopped # Automatically restarts the server if it crashes or the VPS reboots

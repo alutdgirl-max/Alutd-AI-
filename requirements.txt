@@ -1,0 +1,35 @@
+fastapi[all]
+openai
+pydantic
+python-dotenv
+httpx
+uvicorn
+asyncpg
+boto3
+Pillow
+rembg[cpu]
+
+openai-whisper
+numba
+
+google-auth
+
+# Recommendation engine
+scikit-learn
+tqdm
+requests
+
+numpy==1.26.4
+tensorflow==2.15.0
+protobuf==4.24.4
+
+opentelemetry-api==1.24.0
+opentelemetry-sdk==1.24.0
+opentelemetry-proto==1.24.0
+opentelemetry-exporter-otlp-proto-http==1.24.0
+# Apple Silicon GPU plugin — only installs on macOS arm64, skipped on Linux/Docker
+tensorflow-metal==1.1.0; sys_platform == 'darwin' and platform_machine == 'arm64'
+
+# JWT auth — verify backend access tokens against JWKS
+PyJWT
+cryptography

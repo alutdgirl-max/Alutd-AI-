@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALUTD · Recommended Combos</title>
+<style>
+  :root {
+    --ground: #FFFFFF; --panel: #FFFFFF; --backdrop: #F3F0EB;
+    --ink: #17120F; --muted: #8C8178; --faint: #C4BCB2; --line: #ECE7E0;
+    --accent: #6E2B3E; --accent-ink: #6E2B3E; --scrim: rgba(18,13,11,0.60);
+    --frame-shadow: rgba(60,46,38,0.16);
+    --ok: #2f7d5b; --err: #a1362f;
+    --serif: "Didot", "Bodoni 72", "Bodoni MT", "Hoefler Text", "Georgia", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; font-family: var(--sans); color: var(--ink);
+    background: var(--backdrop);
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px 16px; -webkit-font-smoothing: antialiased;
+  }
+  .phone {
+    width: 100%; max-width: 392px; background: var(--ground);
+    border: 1px solid var(--line); border-radius: 30px;
+    box-shadow: 0 40px 90px -40px var(--frame-shadow), 0 12px 30px -18px var(--frame-shadow);
+    overflow: hidden; position: relative;
+  }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 6px; }
+  .wordmark { font-weight: 600; letter-spacing: 0.42em; font-size: 12px; text-indent: 0.42em; }
+  .bar-actions { display: flex; gap: 10px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--ink); background: var(--panel); cursor: pointer;
+  }
+  .icon-btn svg { width: 17px; height: 17px; }
+
+  header { padding: 14px 24px 18px; }
+  .eyebrow { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--muted); margin: 0 0 -6px 2px; }
+  .title { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 17vw, 66px); line-height: 0.9; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+  .lede { margin: 14px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 30ch; }
+
+  /* mode pill */
+  .mode { display: inline-flex; align-items: center; gap: 6px; margin: 12px 2px 0;
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .mode .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  .mode.live .dot { background: var(--ok); }
+  .mode.live { color: var(--ok); }
+
+  .stage { padding: 8px 18px 4px; }
+  .combo { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px; height: 430px; transition: opacity 0.5s ease, transform 0.5s ease; }
+  .combo.solo { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .combo.swap { opacity: 0; transform: translateY(8px); }
+
+  .tile { position: relative; border-radius: 6px; overflow: hidden; color: #fff; isolation: isolate; cursor: pointer;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease; background: #2a2622; }
+  .tile.anchor { grid-row: 1 / span 2; }
+  .combo.solo .tile.anchor { grid-row: auto; }
+  .tile .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .tile::before { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(80% 55% at 30% 20%, rgba(255,255,255,0.20), rgba(255,255,255,0) 60%); mix-blend-mode: screen; }
+  .tile::after { content: ""; position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(to top, rgba(12,8,7,0.82) 0%, rgba(12,8,7,0.34) 30%, rgba(0,0,0,0) 56%); }
+  @media (hover: hover) { .tile:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -16px rgba(0,0,0,0.5); } }
+  .tile .grain { position: absolute; inset: 0; z-index: 1; opacity: 0.45; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>"); }
+  .tile .ic { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; color: rgba(255,255,255,0.42); }
+  .tile .ic svg { width: 40%; max-width: 92px; }
+  .tile.anchor .ic svg { max-width: 118px; }
+
+  .kicker { position: absolute; top: 12px; left: 12px; z-index: 3; font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.82); font-weight: 600; }
+  .anchor-badge { position: absolute; top: 12px; left: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: #1B1613; background: rgba(255,255,255,0.92); padding: 5px 9px; border-radius: 100px; }
+  .meta { position: absolute; left: 14px; right: 14px; bottom: 13px; z-index: 3; }
+  .meta .name { font-family: var(--serif); font-size: 15px; line-height: 1.16; text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tile.anchor .meta .name { font-size: 18px; }
+  .meta .price { margin-top: 4px; font-size: 12px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.95); text-shadow: 0 1px 8px rgba(0,0,0,0.55); }
+
+  .rationale { padding: 16px 26px 4px; display: grid; gap: 8px; }
+  .rationale .label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-ink); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .rationale .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .reason { margin: 0; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.42; min-height: 3.1em; transition: opacity 0.4s ease; }
+  .reason.swap { opacity: 0; }
+  .total { font-size: 12px; color: var(--muted); }
+  .total b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .dots { display: flex; gap: 8px; justify-content: center; padding: 20px 0 22px; min-height: 20px; }
+  .dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: var(--faint); cursor: pointer; transition: width 0.35s ease, background 0.35s ease; }
+  .dots button[aria-current="true"] { width: 22px; border-radius: 100px; background: var(--accent); }
+  .dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .footnote { text-align: center; font-size: 10.5px; color: var(--faint); padding: 0 24px 20px; }
+  .footnote code { font-family: ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); font-size: 10px; }
+
+  /* ---- Connect panel ---- */
+  .sheet { position: absolute; inset: 0; z-index: 20; background: rgba(255,255,255,0.97); backdrop-filter: blur(4px);
+    display: none; flex-direction: column; padding: 22px; overflow-y: auto; }
+  .sheet.open { display: flex; }
+  .sheet h2 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 6px 0 4px; }
+  .sheet p.hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 0 0 18px; }
+  .field { display: grid; gap: 5px; margin-bottom: 14px; }
+  .field label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .field input, .field textarea { font-family: var(--sans); font-size: 13px; color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; width: 100%; }
+  .field textarea { resize: vertical; min-height: 62px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+  .field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .row { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .btns { display: flex; gap: 10px; margin-top: 4px; }
+  .btn { flex: 1; font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { font-size: 12px; margin-top: 14px; min-height: 1.2em; line-height: 1.5; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--err); }
+  .status.busy { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ic-garment" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 10a6 6 0 0 0 12 0"/><path d="M25 12 10 22l6 8 6-4v26h20V26l6 4 6-8-15-10"/></symbol>
+  <symbol id="ic-trousers" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 8h24l-1 16-4 32h-8l-3-28-3 28h-8l-4-32z"/></symbol>
+  <symbol id="ic-shoe" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22c6 0 9 8 14 12s24 6 26 10v6H12z"/><path d="M12 22v28"/></symbol>
+  <symbol id="ic-boot" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 8h10v30c0 4 3 6 8 8l10 4v6H24z"/></symbol>
+  <symbol id="ic-bag" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 24h36l-3 30H17z"/><path d="M24 24v-4a8 8 0 0 1 16 0v4"/></symbol>
+  <symbol id="ic-tote" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 22h32l-2 32H18z"/><path d="M25 22c0-8 14-8 14 0"/></symbol>
+  <symbol id="ic-blazer" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 10 32 20 42 10l8 6-4 40H18L14 16z"/><path d="M32 20v22"/></symbol>
+  <symbol id="ic-dress" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 8a6 6 0 0 0 12 0"/><path d="M26 8 22 22l-8 30h36l-8-30-4-14"/></symbol>
+</defs></svg>
+
+<main class="phone" aria-label="ALUTD app — Recommended Combos">
+  <div class="bar">
+    <div class="wordmark">ALUTD</div>
+    <div class="bar-actions">
+      <button class="icon-btn" id="gear" title="Connect to live API" aria-label="Connect to live API">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <header>
+    <p class="eyebrow">Recommended</p>
+    <h1 class="title">Combos</h1>
+    <p class="lede">Pick one piece you love &mdash; we style the full look around it.</p>
+    <div class="mode" id="mode"><span class="dot"></span><span id="mode-text">Demo preview</span></div>
+  </header>
+
+  <section class="stage" aria-label="Outfit combination"><div class="combo" id="combo"></div></section>
+
+  <div class="rationale">
+    <div class="label">Why this works</div>
+    <p class="reason" id="reason"></p>
+    <div class="total" id="total"></div>
+  </div>
+
+  <nav class="dots" id="dots" aria-label="Browse combos"></nav>
+  <p class="footnote">Styled by ALUTD from items in stock &middot; <code>GET /outfit/{id}</code></p>
+
+  <!-- Connect panel -->
+  <div class="sheet" id="sheet" role="dialog" aria-label="Connect to live API">
+    <h2>Go live</h2>
+    <p class="hint">Pull a real outfit from your catalog. Enter your server, a fresh access token, and a product to build the look around.</p>
+    <div class="field"><label for="base">Server URL</label><input id="base" placeholder="http://187.127.140.51:8002" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="pid">Anchor product ID</label><input id="pid" placeholder="597e4dc1-ef6b-43c7-8745-b5f7c064e679" autocomplete="off" spellcheck="false"></div>
+    <div class="field"><label for="tok">Access token (Bearer)</label><textarea id="tok" placeholder="eyJhbGci..." autocomplete="off" spellcheck="false"></textarea></div>
+    <div class="btns">
+      <button class="btn" id="close">Back to demo</button>
+      <button class="btn primary" id="load">Load live combo</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </div>
+</main>
+
+<script>
+  // ---------- demo data ----------
+  const DEMO = [
+    { anchor:{name:"Indigo Denim Co-ord Set",price:180,tone:["#2c3c58","#161f31"],icon:"trousers"},
+      items:[{name:"Croc-Effect Leather Mules",price:220,tone:["#5f2333","#320f18"],icon:"shoe"},{name:"Tan Leather Shoulder Bag",price:320,tone:["#c99a6a","#875a37"],icon:"bag"}],
+      reason:"The wine croc mules echo the denim's depth, while the tan bag warms up all that cool indigo." },
+    { anchor:{name:"Black Silk Slip Dress",price:260,tone:["#3b3733","#151311"],icon:"dress"},
+      items:[{name:"Cropped Wool Blazer",price:340,tone:["#4c4c50","#28282c"],icon:"blazer"},{name:"Nude Strappy Heels",price:190,tone:["#d8b79c","#ae876b"],icon:"shoe"}],
+      reason:"A sharp blazer gives the fluid slip some structure; the nude straps keep the whole line long and easy." },
+    { anchor:{name:"Ivory Linen Wide-Leg Trousers",price:140,tone:["#efe7d7","#d3c4a9"],icon:"trousers"},
+      items:[{name:"Cropped Poplin Shirt",price:90,tone:["#eaeef1","#c9d3db"],icon:"garment"},{name:"Woven Raffia Tote",price:160,tone:["#d8bd86","#b08e57"],icon:"tote"}],
+      reason:"Tonal neutrals for an effortless coastal look — the raffia tote drops in just enough summer texture." },
+    { anchor:{name:"Burgundy Knit Midi Dress",price:210,tone:["#6e2233","#3d111d"],icon:"dress"},
+      items:[{name:"Cognac Suede Ankle Boots",price:250,tone:["#9c6b43","#5d3a21"],icon:"boot"},{name:"Oxblood Top-Handle Bag",price:290,tone:["#5a2a2e","#311315"],icon:"bag"}],
+      reason:"Warm burgundy against cognac suede — a rich, grown-up autumn palette that feels considered, not matchy." },
+  ];
+
+  const fmt = (n) => "$" + Number(n||0).toLocaleString("en-US");
+  const NEUTRAL = ["#4a4540","#232019"];
+
+  // pick an icon from a product/category name
+  function iconFor(t){
+    t = (t||"").toLowerCase();
+    if(/boot/.test(t)) return "boot";
+    if(/shoe|heel|mule|sandal|loafer|flat|sneaker|pump/.test(t)) return "shoe";
+    if(/tote/.test(t)) return "tote";
+    if(/bag|purse|clutch|hobo|crossbody/.test(t)) return "bag";
+    if(/blazer|jacket|coat|cape/.test(t)) return "blazer";
+    if(/dress|gown|jumpsuit/.test(t)) return "dress";
+    if(/jean|trouser|pant|skirt|short/.test(t)) return "trousers";
+    return "garment";
+  }
+
+  function tileHTML(p, isAnchor){
+    const label = isAnchor ? '<span class="anchor-badge">&#9733; Anchor</span>' : '<span class="kicker">Goes with</span>';
+    const photo = p.image ? `<img class="photo" src="${p.image}" alt="" loading="lazy" onerror="this.remove()">` : "";
+    const grad = p.tone ? `linear-gradient(150deg, ${p.tone[0]}, ${p.tone[1]})` : `linear-gradient(150deg, ${NEUTRAL[0]}, ${NEUTRAL[1]})`;
+    return `<article class="tile ${isAnchor?'anchor':''}" style="background:${grad}">
+      ${photo}<div class="grain"></div>
+      <div class="ic"><svg aria-hidden="true"><use href="#ic-${p.icon||iconFor(p.name)}"/></svg></div>
+      ${label}
+      <div class="meta"><div class="name">${p.name||"Untitled"}</div><div class="price">${fmt(p.price)}</div></div>
+    </article>`;
+  }
+
+  // ---------- state ----------
+  let DATA = DEMO, idx = 0, timer = null;
+  const comboEl=document.getElementById("combo"), reasonEl=document.getElementById("reason"),
+        totalEl=document.getElementById("total"), dotsEl=document.getElementById("dots"),
+        modeEl=document.getElementById("mode"), modeText=document.getElementById("mode-text");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function buildDots(){
+    dotsEl.innerHTML="";
+    DATA.forEach((_,i)=>{ const b=document.createElement("button"); b.setAttribute("aria-label","Combo "+(i+1));
+      b.onclick=()=>{show(i);rest();}; dotsEl.appendChild(b); });
+  }
+  function render(){
+    const c = DATA[idx]; if(!c) return;
+    const solo = !c.items || c.items.length===0;
+    comboEl.className = "combo" + (solo?" solo":"");
+    comboEl.innerHTML = tileHTML(c.anchor,true) + (c.items||[]).map(p=>tileHTML(p,false)).join("");
+    reasonEl.textContent = c.reason || "";
+    const total = (c.anchor.price||0) + (c.items||[]).reduce((s,p)=>s+(p.price||0),0);
+    const n = 1 + (c.items||[]).length;
+    totalEl.innerHTML = `Complete the look &middot; <b>${fmt(total)}</b> &middot; ${n} piece${n>1?"s":""}`;
+    [...dotsEl.children].forEach((d,i)=>d.setAttribute("aria-current", i===idx?"true":"false"));
+  }
+  function show(n){
+    if(!DATA.length) return; n=(n+DATA.length)%DATA.length; if(n===idx && DATA===DEMO){} idx=n;
+    if(reduce){render();return;}
+    comboEl.classList.add("swap"); reasonEl.classList.add("swap");
+    setTimeout(()=>{ render(); comboEl.classList.remove("swap"); reasonEl.classList.remove("swap"); },300);
+  }
+  function rest(){ clearInterval(timer); if(!reduce && DATA.length>1) timer=setInterval(()=>show(idx+1),6500); }
+
+  // swipe + keys
+  let x0=null; const stage=document.querySelector(".stage");
+  stage.addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});
+  stage.addEventListener("touchend",e=>{ if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>40){show(idx+(dx<0?1:-1));rest();} x0=null; });
+  addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){show(idx+1);rest();} if(e.key==="ArrowLeft"){show(idx-1);rest();} });
+
+  // ---------- connect panel ----------
+  const sheet=document.getElementById("sheet"), baseI=document.getElementById("base"),
+        pidI=document.getElementById("pid"), tokI=document.getElementById("tok"), statusEl=document.getElementById("status");
+  const LS="alutd_combo_cfg";
+  const SAME_ORIGIN = location.protocol.indexOf("http") === 0 ? location.origin : "http://187.127.140.51:8002";
+  try{ const s=JSON.parse(localStorage.getItem(LS)||"{}"); baseI.value=s.base||SAME_ORIGIN; pidI.value=s.pid||"597e4dc1-ef6b-43c7-8745-b5f7c064e679"; tokI.value=s.tok||""; }catch(e){}
+
+  document.getElementById("gear").onclick=()=>sheet.classList.add("open");
+  document.getElementById("close").onclick=()=>sheet.classList.remove("open");
+  function setStatus(msg,kind){ statusEl.textContent=msg; statusEl.className="status "+(kind||""); }
+
+  function setMode(live){
+    if(live){ modeEl.classList.add("live"); modeText.textContent="Live · your catalog"; }
+    else { modeEl.classList.remove("live"); modeText.textContent="Demo preview"; DATA=DEMO; idx=0; buildDots(); render(); rest(); }
+  }
+
+  function normalize(d){
+    const a=d.anchor||{}; const anchor={ name:a.name||a.title, price:a.price, image:a.image_url||a.coverImage };
+    const items=(d.complete_the_look||[]).map(x=>{ const p=x.product||{}; return { name:p.name||p.title, price:p.price, image:p.image_url||p.coverImage, reason:x.reason }; });
+    const reason=items.map(i=>i.reason).filter(Boolean).join(" ") || "A cohesive look styled around your piece.";
+    return { anchor, items, reason };
+  }
+
+  document.getElementById("load").onclick=async()=>{
+    const base=(baseI.value||"").trim().replace(/\/+$/,""), pid=(pidI.value||"").trim(), tok=(tokI.value||"").trim();
+    if(!base||!pid||!tok){ setStatus("Fill in server, product ID, and token.","err"); return; }
+    localStorage.setItem(LS, JSON.stringify({base,pid,tok}));
+    setStatus("Loading your outfit…","busy");
+    try{
+      const res=await fetch(`${base}/outfit/${encodeURIComponent(pid)}`,{ headers:{ Authorization:"Bearer "+tok } });
+      if(res.status===401){ setStatus("Token expired or invalid — paste a fresh access token.","err"); return; }
+      if(res.status===404){ setStatus("No product with that ID.","err"); return; }
+      if(!res.ok){ setStatus("Server returned "+res.status+".","err"); return; }
+      const d=await res.json();
+      const combo=normalize(d);
+      if(!combo.anchor.name){ setStatus("Got a response but no anchor product.","err"); return; }
+      DATA=[combo]; idx=0; buildDots(); render(); clearInterval(timer);
+      setMode(true);
+      setStatus("Loaded ✓ "+(d.personalized?"(personalized to this user)":"(default styling)"),"ok");
+      setTimeout(()=>sheet.classList.remove("open"),650);
+    }catch(err){
+      setStatus("Couldn't reach the server. If this page is on https, the http API is blocked (mixed content). Serve this page over http, or from the same origin as the API.","err");
+    }
+  };
+
+  // init
+  buildDots(); render(); rest();
+</script>
+</body>
+</html>
